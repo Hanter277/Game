@@ -146,7 +146,7 @@
             <div class="pointer"></div>
         </div>
 
-        <div id="result-message">準備好轉動運氣了嗎？</div>
+        <div id="result-message">準備好碰碰運氣了嗎？</div>
 
         <button id="spin-btn" onclick="spinWheel()">轉動轉盤 (消耗1點)</button>
         <button onclick="resetGame()" style="background-color: #9e9e9e; margin-top:20px; font-size: 0.8rem;">重置設定</button>
@@ -328,16 +328,16 @@
             
             if (seg.value > 0) {
                 msgClass = "win";
-                if (seg.value === 3) msg = "🎉 太神啦！你好幸運喔！直接 +3 分！";
-                else if (seg.value === 2) msg = "✨ 運氣不錯喔！獲得 +2 分";
-                else msg = "👍 小確幸！獲得 +1 分";
+                if (seg.value === 3) msg = "小寶太神啦！妳是幸運女神本人吧！直接 +3 分！";
+                else if (seg.value === 2) msg = "哇！有中有中！運氣不錯喔！+2 分";
+                else msg = "讚讚！小確幸！+1 分";
             } else if (seg.value < 0) {
                 msgClass = "loss";
                 if (seg.value === -3) msg = "😱 幫QQ... 超級大失血 -3 分";
-                else msg = `💸 哎呀，損失了 ${Math.abs(seg.value)} 分`;
+                else msg = `💸 哎呀，不小心損失了 ${Math.abs(seg.value)} 分`;
             } else {
                 msgClass = "neutral";
-                msg = "😐 安全下莊，不加不減 (0分)";
+                msg = "Safe！安全下莊，不加不減 (0分)";
             }
 
             // 更新畫面
@@ -379,7 +379,7 @@
             document.getElementById('spin-btn').disabled = (spinsLeft <= 0);
             
             if(spinsLeft <= 0) {
-                document.getElementById('spin-btn').innerText = "今日次數已用完";
+                document.getElementById('spin-btn').innerText = "今日次數已用完，明天再來！";
             } else {
                 document.getElementById('spin-btn').innerText = "轉動轉盤 (消耗1點)";
             }
